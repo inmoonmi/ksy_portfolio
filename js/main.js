@@ -14,6 +14,8 @@
   var smooth = function (t) { return t * t * (3 - 2 * t); };
   var easeOut = function (t) { return 1 - Math.pow(1 - t, 3); };
   var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+   /* 본문 속 일본어(가나·한자·「」)를 자동으로 <span lang="ja">로 감싸 일본어 폰트가 적용되게 함 */
+  var escJ = function (s) { return esc(s).replace(/[\u3040-\u30ff\u3400-\u9fff\u300c-\u300f\u30fb]+/g, function (m) { return '<span lang="ja">' + m + '</span>'; }); };
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var mqMobile = window.matchMedia('(max-width: 1099px)');
 
