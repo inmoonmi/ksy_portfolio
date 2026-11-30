@@ -2,6 +2,9 @@
    Sweet Toast — UI/UX Portfolio
    1920 캔버스 · 콘텐츠 1440 · 모바일(≤1099px)은 아래에서 올라오는 별도 연출
    ============================================================ */
+
+[lang="ja"]{font-family:'Zen Maru Gothic','Hiragino Sans','Yu Gothic','Meiryo','Noto Sans JP',sans-serif;font-style:normal;word-break:normal;line-break:strict}
+
 @font-face{
   font-family:'Binggre';
   src:url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_one@1.0/Binggrae.woff') format('woff');
