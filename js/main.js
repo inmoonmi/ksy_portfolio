@@ -241,10 +241,38 @@
     var sec = function (no, ko, en, body) { return '<section class="cs"><h4><b>' + no + '</b>' + ko + '<small>' + en + '</small></h4>' + body + '</section>'; };
     var facts = [['기간', w.period], ['역할', w.role], ['팀', w.team], ['툴', w.tools.join(' · ')]].filter(function (f) { return f[1]; })
       .map(function (f) { return '<div><small>' + f[0] + '</small><b>' + esc(f[1]) + '</b></div>'; }).join('');
-    var steps = w.steps.map(function (s) { return '<li><b>' + esc(s[0]) + '</b><span>' + esc(s[1]) + '</span></li>'; }).join('');
+    var steps = (w.steps || []).map(function (s) { return '<li><b>' + esc(s[0]) + '</b><span>' + esc(s[1]) + '</span></li>'; }).join('');
     var kpis = (w.metrics && w.metrics.length) ? '<ul class="kpis">' + w.metrics.map(function (m) { return '<li><b>' + esc(m[1]) + '</b><span>' + esc(m[0]) + '</span></li>'; }).join('') + '</ul>' : '';
     /* 결과물 목록 : w.items = [['제목','연도','기여도(예: 80%)','링크','한 줄 설명(선택)'], …] */
     var safe = function (u) { return /^(https?:\/\/|assets\/|\.\/|#)/i.test(u || '') ? u : ''; };
+    /* ---- 확장 섹션 : issues / parts(흐름·말투·전후) / copy(한↔일 비교표) / rights ---- */
+    var ja = function (s) { return '<span lang="ja">' + esc(s) + '</span>'; };
+    var arrowI = '<svg class="ic" viewBox="0 0 24 24"><use href="#i-arrow"/></svg>';
+    var issues = (w.issues && w.issues.length) ? '<ul class="issues">' + w.issues.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ul>' : '';
+    var flowHTML = function (f) {
+      return '<div class="flow">' + f.map(function (s, i) {
+        var u = safe(s[2]);
+        return (i ? '<span class="fl-ar" aria-hidden="true">' + arrowI + '</span>' : '') +
+          '<div class="fl"><span class="fl-img">' + (u ? '<img src="' + esc(u) + '" alt="' + esc(s[0]) + ' 화면" loading="lazy">' : '<span class="fl-ph">' + esc(s[0]) + '</span>') + '</span>' +
+          '<b><i>' + (i + 1) + '</i>' + esc(s[0]) + '</b>' + (s[1] ? '<small>' + esc(s[1]) + '</small>' : '') + '</div>';
+      }).join('') + '</div>';
+    };
+    var partBody = function (p) {
+      var h = '';
+      if (p.lead) h += '<p class="lead">' + esc(p.lead) + '</p>';
+      if (p.flow && p.flow.length) h += flowHTML(p.flow);
+      if (p.tones && p.tones.length) h += '<div class="tones">' + p.tones.map(function (t) {
+        return '<div class="tone"><small>' + esc(t[0]) + '</small><em lang="ja">' + esc(t[1]) + '</em><q lang="ja">' + esc(t[2]) + '</q>' + (t[3] ? '<span>' + esc(t[3]) + '</span>' : '') + '</div>';
+      }).join('') + '</div>';
+      if (p.ba && p.ba.length === 2) h += '<div class="ba"><div><small>' + esc(p.ba[0][0]) + '</small><b>' + esc(p.ba[0][1]) + '</b></div>' + '<span class="fl-ar" aria-hidden="true">' + arrowI + '</span>' + '<div class="on"><small>' + esc(p.ba[1][0]) + '</small><b>' + esc(p.ba[1][1]) + '</b></div></div>';
+      if (p.highlight) h += '<p class="hl"><b>POINT</b>' + esc(p.highlight) + '</p>';
+      if (p.points && p.points.length) h += '<ul class="res">' + p.points.map(function (t) { return '<li><svg class="ic" viewBox="0 0 24 24"><use href="#i-check"/></svg>' + esc(t) + '</li>'; }).join('') + '</ul>';
+      return h;
+    };
+    var copyTab = (w.copy && w.copy.rows && w.copy.rows.length) ? '<div class="cmp"><div class="row hd"><span>원문(한)</span><span>직역(일)</span><span>최종 카피</span><span>선택 이유</span></div>' + w.copy.rows.map(function (r) {
+      return '<div class="row"><span data-l="원문">' + esc(r[0]) + '</span><span data-l="직역">' + ja(r[1]) + '</span><b data-l="최종">' + ja(r[2]) + '</b><span data-l="이유">' + esc(r[3] || '') + '</span></div>';
+    }).join('') + '</div>' : '';
+    var rights = w.rights ? '<p class="rights">' + esc(w.rights) + '</p>' : '';
     var deliv = (w.items && w.items.length) ? '<ul class="deliv">' + w.items.map(function (it) {
       var href = safe(it[3]);
       return '<li><span class="dv-y">' + esc(it[1] || '') + '</span><span class="dv-t"><b>' + esc(it[0]) + '</b>' + (it[4] ? '<small>' + esc(it[4]) + '</small>' : '') + '</span>' +
@@ -264,11 +292,12 @@
       '<p class="no">CASE STUDY No.' + ('0' + n).slice(-2) + ' · ' + w.cat.toUpperCase() + ' · ' + esc(w.year) + '</p><h3>' + esc(w.title) + '</h3><p class="sub">' + esc(w.summary) + '</p>' +
       '<div class="thumb">' + thumbOf(w) + '</div>' +
       '<div class="facts">' + facts + '</div>' +
-      sec(nn(), '문제', 'PROBLEM', '<p class="lead">' + esc(w.problem || '') + '</p>' + (w.goal ? '<p class="goal"><b>목표</b>' + esc(w.goal) + '</p>' : '')) +
-      sec(nn(), '과정', 'PROCESS', '<ol class="steps">' + steps + '</ol>') +
+      sec(nn(), '문제', 'PROBLEM', '<p class="lead">' + esc(w.problem || '') + '</p>' + issues + (w.goal ? '<p class="goal"><b>목표</b>' + esc(w.goal) + '</p>' : '')) +
+      (w.parts && w.parts.length ? w.parts.map(function (p) { return sec(nn(), p.title, p.en || '', partBody(p)); }).join('') : sec(nn(), '과정', 'PROCESS', '<ol class="steps">' + steps + '</ol>')) +
+      (copyTab ? sec(nn(), (w.copy.title || '한↔일 카피 비교'), 'COPY', copyTab) : '') +
       (deliv ? sec(nn(), '결과물', 'DELIVERABLES', deliv) : '') +
       sec(nn(), '결과', 'RESULT', kpis + '<ul class="res">' + w.result.map(function (r) { return '<li><svg class="ic" viewBox="0 0 24 24"><use href="#i-check"/></svg>' + esc(r) + '</li>'; }).join('') + '</ul>') +
-      (w.learned ? '<p class="note"><b>배운 점</b>' + esc(w.learned) + '</p>' : '') +
+      (w.learned ? '<p class="note"><b>배운 점</b>' + esc(w.learned) + '</p>' : '') + rights +
       '<div class="actions">' + actionBtns +
       '<button class="btn ghost" type="button" data-step="-1" aria-label="이전 프로젝트">← 이전</button><button class="btn ghost" type="button" data-step="1" aria-label="다음 프로젝트">다음 →</button></div></div>' +
       '<button class="rc-hint" type="button" aria-label="아래로 스크롤"><span>아래로 스크롤</span><svg class="ic" viewBox="0 0 24 24"><use href="#i-arrow"/></svg></button></div>';
