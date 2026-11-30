@@ -766,8 +766,6 @@ body[data-stage="3"] .tp.pdeco{transform:none}
 .rc .cmp .row b{font:700 17px/1.4 var(--f-body);color:var(--red-d)}
 .rc .cmp .row span:nth-child(2){color:var(--soft)}
 .rc .cmp .row span:last-child{font-size:14px;color:#6F4C3C}
-/* 일본어 : Binggrae에는 한자·일부 글자가 없어서 빈칸으로 보이므로, 일본어 전용 글꼴을 먼저 사용 */
-[lang="ja"]{font-family:'Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic','YuGothic','Meiryo','Noto Sans JP','Noto Sans CJK JP','Malgun Gothic',sans-serif;font-style:normal;word-break:normal;line-break:strict}
 /* 권리 고지 */
 .rc .rights{margin-top:26px;padding-top:14px;border-top:2px dashed #E3B79F;font-size:12.5px;line-height:1.6;color:var(--soft)}
 @media (max-width:760px){
