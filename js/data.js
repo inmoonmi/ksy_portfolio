@@ -78,7 +78,7 @@ skills: [
   works: [
     { id: 'w1', cat: 'web', title: '국내 화장품 브랜드 AIBB 웹사이트 리뉴얼', year: '2026', role: '기획 · 웹 디자인 · 구현',
       period: '2026.11 (2주)', team: '1인 진행',
-      summary: '“My color, My choice” — 컬러를 고르는 즐거움을 담은 반응형 쇼핑 웹사이트', img: 'assets/aibb_screen.png',
+      summary: '“My color, My choice” — 컬러를 고르는 즐거움을 담은 반응형 쇼핑 웹사이트', img: 'assets/aibb_screen.PNG',
       tools: ['Figma', 'Photoshop', 'HTML/CSS', 'Claude AI'],
       problem: 'PC에서도 모바일 화면이 가운데 고정되어 있어 정보 밀도와 몰입감이 낮았어요. 컬러가 많아 선택이 어렵고, 룩북에서 마음에 든 제품을 바로 살 수 없는 구조였어요.',
       goal: '원하는 컬러를 빠르게 찾고, 즐겁게 비교하고, 망설임 없이 구매까지 이어지는 흐름 만들기',
@@ -90,7 +90,7 @@ skills: [
       metrics: [['페르소나', '3명'], ['구현 페이지', '9개'], ['핵심 기능', '3-4개']],
       learned: '사용자 입장에서 페이지의 장단점을 파악하고, 브랜드 아이덴티티를 디자인에 녹여내는 일이 어려운 만큼 보람 있다는 것을 배웠어요.', link: 'https://inmoonmi.github.io/aibb-renewal-concept/' },
 
-    { id: 'u1', cat: 'ui', title: '캐릭터 IP 팝업스토어 「키토의 선물가게」 서비스 설계', year: '2026', role: '기획 · UX/UI · 서비스 구조 · 캐릭터 · 브랜딩',
+    { id: 'u1', cat: 'ui', title: '창작 IP 팝업스토어 「키토의 선물가게」설계', year: '2026', role: '기획 · UX/UI · 서비스 구조 · 캐릭터 · 브랜딩',
       period: '2026.11 (7일)', team: '1인 진행',
       summary: '“원하는 굿즈를 내 손에, 쾌적하게” — QR 주문부터 교환매칭까지, 덕후의 마음으로 설계한 팝업스토어 서비스', img: 'assets/kitto_screen.png',
       tools: ['Figma', 'Photoshop', 'Illustrator', 'ChatGPT', 'Claude AI'],
