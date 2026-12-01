@@ -78,7 +78,7 @@ skills: [
   works: [
     { id: 'w1', cat: 'web', title: '국내 화장품 브랜드 AIBB 웹사이트 리뉴얼', year: '2026', role: '기획 · 웹 디자인 · 구현',
       period: '2026.11 (2주)', team: '1인 진행',
-      summary: '“My color, My choice” — 컬러를 고르는 즐거움을 담은 반응형 쇼핑 웹사이트', img: '',
+      summary: '“My color, My choice” — 컬러를 고르는 즐거움을 담은 반응형 쇼핑 웹사이트', img: 'assets/aibb_screen.png',
       tools: ['Figma', 'Photoshop', 'HTML/CSS', 'Claude AI'],
       problem: 'PC에서도 모바일 화면이 가운데 고정되어 있어 정보 밀도와 몰입감이 낮았어요. 컬러가 많아 선택이 어렵고, 룩북에서 마음에 든 제품을 바로 살 수 없는 구조였어요.',
       goal: '원하는 컬러를 빠르게 찾고, 즐겁게 비교하고, 망설임 없이 구매까지 이어지는 흐름 만들기',
@@ -92,7 +92,7 @@ skills: [
 
     { id: 'u1', cat: 'ui', title: '캐릭터 IP 팝업스토어 「키토의 선물가게」 서비스 설계', year: '2026', role: '기획 · UX/UI · 서비스 구조 · 캐릭터 · 브랜딩',
       period: '2026.11 (7일)', team: '1인 진행',
-      summary: '“원하는 굿즈를 내 손에, 쾌적하게” — QR 주문부터 교환매칭까지, 덕후의 마음으로 설계한 팝업스토어 서비스', img: '',
+      summary: '“원하는 굿즈를 내 손에, 쾌적하게” — QR 주문부터 교환매칭까지, 덕후의 마음으로 설계한 팝업스토어 서비스', img: 'assets/kitto_screen.png',
       tools: ['Figma', 'Photoshop', 'Illustrator', 'ChatGPT', 'Claude AI'],
       problem: '캐릭터 팝업스토어는 구경·고르기·결제가 한 동선에 몰려 결제줄이 길고, 좁은 매장은 늘 혼잡했어요. 랜덤 굿즈에서 원하는 캐릭터가 나오지 않으면 매장 주변에서 교환 상대를 찾거나, 결국 중고거래로 웃돈을 주고 사야 했어요.',
       goal: '구경은 손으로, 구매는 폰과 키오스크로, 교환은 매장 안에서 — 좋아하는 마음이 미워지지 않는 팝업 경험 만들기',
@@ -113,9 +113,9 @@ skills: [
        parts 안에서 쓸 수 있는 것 → lead(설명) · flow(화살표로 이어지는 화면 흐름 [이름, 설명, 이미지경로]) ·
        tones(말투 비교) · ba(전/후) · highlight(강조 한 줄) · points(체크 목록)
        ※ 일본어 예문 · 직역 · 선택 이유 · 기간 · 도구는 예시예요. 실제 작업 내용으로 바꿔 주세요. */
-    { id: 'w2', cat: 'web', title: 'ELSWORD JP Web Renewal & Localization', year: '2026', role: '기획 · 일본어 카피 · 디자인',
+    { id: 'p1', cat: 'promotion', title: '엘소드 JP 세계관·이벤트 콘텐츠 현지화', year: '2026', role: '기획 · 일본어 카피 · 디자인',
       period: '2026.11 (4일)', team: '1인 진행',
-      summary: '매력적인 게임 IP를 이용한, 현지화 서비스 페이지 리뉴얼', img: '',
+      summary: '매력적인 게임 IP를 이용한, 현지화 서비스 페이지 리뉴얼', img: 'assets/jpel_screen.png',
       tools: ['Figma', 'Photoshop', 'Claude AI'],
       problem: 'ELSWORD 일본 서비스 페이지를 한국판과 비교하며, 정보가 잘 전달되지 않는 지점을 찾았어요.',
       issues: ['일본 세계관 페이지는 본문 전체가 이미지 한 장이라 몰입감 · 가시성이 떨어져요.',
@@ -164,10 +164,10 @@ skills: [
       rights: '※ 본 작업은 취업 포트폴리오를 위한 비공식 리뉴얼 · 현지화 제안이며 상업적으로 이용하지 않습니다. 엘소드(ELSWORD)의 명칭 · 캐릭터 · 세계관 및 관련 이미지의 저작권은 각 권리자에게 있습니다.',
       links: [] },
 
-    { id: 'p1', cat: 'promotion', title: '학과 학생회 · 행사 기획과 SNS 콘텐츠', year: '2021–2023', role: '보도국 일원 → 보도국장',
+    { id: 'p2', cat: 'promotion', title: '학과 학생회 · 행사 기획과 SNS 콘텐츠', year: '2021–2023', role: '보도국 일원 → 보도국장',
       period: '2021 – 2023 (2년)', team: '학생회 보도국 · 팀원 관리(보도국장 시기)',
       summary: '온라인 행사 기획부터 카드뉴스 개편, 학과 신문 발행까지',
-      img: '', tools: ['PPT', '미리캔버스', 'Google Slides'],
+      img: 'assets/uni_screen.png', tools: ['PPT', '미리캔버스', 'Google Slides'],
       problem: '코로나로 온라인과 오프라인이 섞인 행사를 열어야 했고, 학과 콘텐츠가 학생들에게 잘 전달되지 않았어요.',
       goal: '학생들이 직접 참여하게 만드는 행사 구조와, 눈에 들어오는 홍보 콘텐츠 만들기',
       steps: [['아이디어 제안', '온라인 행사에 게이미피케이션 부스 운영을 제안했고, 채택되어 2021 서랑제와 2022 학교 행사에 적용했어요.'],
