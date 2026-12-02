@@ -169,7 +169,7 @@ skills: [
      
           { id: 'w2', cat: 'web', title: '개인 의뢰 웹사이트 제작', year: '2026', role: '기획 · 웹 디자인 · 구현',
       period: '2026.12 (3일)', team: '1인 진행',
-      summary: '우주와 도트 감성으로 곡을 “탐험”하게 만든 게임음악 작곡가의 사이트', img: 'assets/rakkyo_main.png',
+      summary: '우주와 도트 감성으로 곡을 “탐험”하게 만든 게임음악 작곡가의 사이트', img: 'assets/rakkyo_main.PNG',
       tools: ['Figma', 'HTML/CSS/JS', 'Claude AI'], 
       problem: '작곡가의 특징을 잘 담을 수 있는 페이지가 없어서, 스스로를 알리는 데에 어려움이 있었어요. 코드를 모르는 당사자가 직접 관리할 수 있는 구조도 필요했어요.',
       goal: '작곡가의 개성을 담은 세계관 안에서 곡을 편하게 듣고, 연락까지 자연스럽게 이어지는 사이트 만들기',
