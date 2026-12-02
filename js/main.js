@@ -101,6 +101,7 @@
     $('#hero-title').innerHTML = '<span>' + esc(h.title[0]) + '</span> <span>' + esc(h.title[1]) + '</span>';
     $('#hero-sub').textContent = h.sub;
     $('#hero-role').textContent = h.role;
+    var nm = $('#hero-name'); if (nm) nm.textContent = D.name + ' · ' + D.role;
     $('#hero-cue').textContent = h.cue;
     $('#foot-name').textContent = D.name + ' · ' + D.role;
   }
@@ -455,7 +456,7 @@
     if (Math.abs(heat - last.hot) > 0.004) { hot.style.opacity = heat.toFixed(3); last.hot = heat; }
 
     // 속도 기반의 말랑한 기울기 + 잔잔한 흔들림
-    var rt = reduce ? 0 : clamp(vel * 0.07, -4.5, 4.5) + Math.sin(s * 0.0042) * 1.1;
+    var rt = reduce ? 0 : clamp(vel * 0.05, -2.5, 2.5) + Math.sin(s * 0.0042) * 0.5;
     rotCur += (rt - rotCur) * 0.14;
     if (Math.abs(rotCur - last.rot) > 0.01) { tbody.style.transform = 'rotate(' + rotCur.toFixed(2) + 'deg)'; last.rot = rotCur; }
 
@@ -586,6 +587,9 @@
      - 패널이 화면보다 길면 그 안에서는 일반 스크롤, 끝에 닿으면 다음 화면으로
      - 모달/입력창/모바일/JS 실패 시에는 일반 스크롤 그대로
      ============================================================ */
+  /* 휠로 '한 화면씩' 넘기는 페이징은 기본 OFF (면접관이 자기 속도로 훑어볼 수 있게 일반 스크롤 유지).
+     연출(토스트·잼·토핑)은 스크롤 위치만 따라가므로 OFF여도 그대로 재생돼요. 켜고 싶으면 true 로 바꾸세요. */
+  var PAGING = false;
   var Pg = { busy: false, last: 0, locked: false, raf: 0 };
   function pgActive() { return !mqMobile.matches; }
   function pgTargets() {
@@ -623,6 +627,7 @@
     if (to !== null) pgGo(to);
   }
   function bindPaging() {
+    if (!PAGING) return;
     window.addEventListener('wheel', function (e) {
       if (!pgActive() || e.ctrlKey || $('#recipe').open || (e.target.closest && e.target.closest('textarea'))) return;
       var dir = e.deltaY > 0 ? 1 : e.deltaY < 0 ? -1 : 0; if (!dir || Math.abs(e.deltaY) < 4) return;
