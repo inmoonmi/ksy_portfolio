@@ -610,3 +610,19 @@ p,.w-body p,.timeline p,.kw span,.hb p{text-wrap:pretty}
 /* 빵 진열대 : 데코 전용 (박스·문구·이름 없음) */
 .shelf{padding:0 6px;min-height:96px;background:none;border:0;border-radius:0}
 .bread-row .b svg{width:80%;max-width:84px}
+
+/* 팝업 : 역할·툴을 칩(작은 알약)으로 */
+.rc .facts .wide{grid-column:1 / -1}
+.rc .facts .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.rc .facts .chip{display:inline-block;padding:5px 13px;border-radius:99px;background:#EADBC4;color:var(--cocoa);font:600 14px/1.4 var(--f-body);white-space:nowrap}
+.rc .facts>div+div{min-width:0}
+@media (max-width:640px){
+  .rc .facts{gap:12px 18px;padding:14px 16px}
+  .rc .facts .chips{gap:6px;margin-top:5px}
+  .rc .facts .chip{padding:3px 10px;font-size:12.5px}
+  /* 닫기 버튼 : 모바일에서도 상단바 우측 상단에 고정 */
+  .rc-bar{padding-right:56px}
+  .rc-bar .rc-close,.rc-acts + .rc-close{position:absolute;top:10px;right:12px;margin:0}
+}
+@media (max-width:360px){.rc .facts{grid-template-columns:1fr}.rc .facts .chip{font-size:12px;padding:3px 9px}}
+@media (max-width:640px){.rc-acts{flex-wrap:nowrap;gap:6px}.rc-bar .btn{flex:1 1 0;min-width:0;padding:7px 8px;font-size:12.5px;white-space:nowrap}.rc-bar .btn .ic{width:13px;height:13px}}
