@@ -76,7 +76,11 @@
       return '<li><span class="h-ph">' + ph + '</span><b>' + esc(h.name) + '<em>' + esc(h.stat) + '</em></b><p>' + esc(h.desc) + '</p></li>';
     }).join('');
     var kws = p.keywords.map(function (x, i) { return '<li><i>' + ('0' + (i + 1)).slice(-2) + '</i><b>' + esc(x.k) + '</b><span>' + esc(x.d) + '</span></li>'; }).join('');
-    $('#about').innerHTML = '<div class="wrap">' +
+    var BR = [['i-b-loaf', '식빵'], ['i-b-croi', '크루아상'], ['i-b-melon', '멜론빵'], ['i-b-anpan', '단팥빵'], ['i-b-bag', '바게트']];
+    var shelf = '<div class="shelf rv" style="--d:4" aria-hidden="true"><div class="bread-row">' + BR.map(function (b, i) {
+      return '<div class="b" style="--i:' + i + '"><svg viewBox="0 0 100 80"><use href="#' + b[0] + '"/></svg><i class="pl"></i></div>';
+    }).join('') + '</div></div>';
+    $('#about').innerHTML = '<svg class="furin" viewBox="0 0 80 222" aria-hidden="true"><circle cx="40" cy="6" r="5" fill="none" stroke="#44281C" stroke-width="2"/><path d="M40 11 V100" stroke="#44281C" stroke-width="2"/><rect x="35" y="96" width="10" height="7" rx="2" fill="#44281C"/><path d="M14 130 C14 112 26 102 40 102 C54 102 66 112 66 130 Z" fill="#BFE3EA" fill-opacity=".9" stroke="#44281C" stroke-width="2.6" stroke-linejoin="round"/><path d="M22 122 C22 115 27 109 33 107" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" opacity=".85"/><path d="M24 120 q4 -4 8 0 t8 0 t8 0" fill="none" stroke="#6FA8B8" stroke-width="2" stroke-linecap="round"/><path d="M10 131 H70" stroke="#B8814F" stroke-width="4.5" stroke-linecap="round"/><path d="M40 103 V137" stroke="#44281C" stroke-width="1.6"/><circle cx="40" cy="138" r="3.2" fill="#B8814F" stroke="#44281C" stroke-width="1.6"/><g class="fz"><path d="M40 141 V151" stroke="#44281C" stroke-width="1.6"/><rect x="28" y="151" width="24" height="66" rx="2.5" fill="#FFFCF6" stroke="#44281C" stroke-width="2.2"/><rect x="28" y="151" width="24" height="7" fill="#B5593A" stroke="#44281C" stroke-width="2.2"/><text lang="ja" font-size="13" font-weight="700" fill="#44281C" text-anchor="middle"><tspan x="40" y="174">よ</tspan><tspan x="40" y="188">う</tspan><tspan x="40" y="202">こ</tspan><tspan x="40" y="216">そ</tspan></text></g></svg>' + '<div class="wrap">' +
       '<header class="sec-head rv"><span class="eyebrow">No.01 — About me</span><h2>안녕하세요, 함께하는 즐거움을 구워내는 <em>' + esc(D.name) + '</em>입니다</h2></header>' +
       '<div class="about-grid">' +
         '<div class="about-main">' +
@@ -92,6 +96,7 @@
         '<div class="about-side">' +
           '<article class="card career rv" style="--d:2"><h3 class="t">Career <small>경력</small></h3><ul class="timeline">' + career + '</ul></article>' +
           '<article class="card certs rv" style="--d:3"><h3 class="t">Certificate <small>자격증</small></h3>' + certs + '</article>' +
+          shelf +
         '</div>' +
       '</div></div>';
   }
