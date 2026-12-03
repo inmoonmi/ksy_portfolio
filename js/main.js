@@ -203,8 +203,11 @@
     var idx = D.works.indexOf(w), n = idx + 1, N = D.works.length;
     var dlg = $('#recipe');
     var sec = function (no, ko, en, body) { return '<section class="cs"><h4><b>' + no + '</b>' + ko + '<small>' + en + '</small></h4>' + body + '</section>'; };
-    var facts = [['기간', w.period], ['역할', w.role], ['팀', w.team], ['툴', w.tools.join(' · ')]].filter(function (f) { return f[1]; })
-      .map(function (f) { return '<div><small>' + f[0] + '</small><b>' + esc(f[1]) + '</b></div>'; }).join('');
+    var chips = function (arr) { return '<span class="chips">' + arr.map(function (t) { return '<span class="chip">' + esc(t) + '</span>'; }).join('') + '</span>'; };
+    var roleArr = String(w.role || '').split(/\s*·\s*/).filter(Boolean);
+    var facts = [['기간', w.period && esc(w.period), ''], ['팀', w.team && esc(w.team), ''],
+                 ['역할', roleArr.length && chips(roleArr), ' wide'], ['툴', w.tools && w.tools.length && chips(w.tools), ' wide']].filter(function (f) { return f[1]; })
+      .map(function (f) { return '<div class="' + f[2].trim() + '"><small>' + f[0] + '</small>' + (f[2] ? f[1] : '<b>' + f[1] + '</b>') + '</div>'; }).join('');
     var steps = (w.steps || []).map(function (s) { return '<li><b>' + escJ(s[0]) + '</b><span>' + escJ(s[1]) + '</span></li>'; }).join('');
     var kpis = (w.metrics && w.metrics.length) ? '<ul class="kpis">' + w.metrics.map(function (m) { return '<li><b>' + esc(m[1]) + '</b><span>' + esc(m[0]) + '</span></li>'; }).join('') + '</ul>' : '';
     /* 결과물 목록 : w.items = [['제목','연도','기여도(예: 80%)','링크','한 줄 설명(선택)'], …] */
