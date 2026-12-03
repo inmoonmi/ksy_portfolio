@@ -576,3 +576,12 @@ p,.w-body p,.timeline p,.kw span,.hb p{text-wrap:pretty}
 .rc-bar .rc-close{border-color:#FFF1D6;background:#FFF1D6;color:var(--cocoa)}
 .rc-bar .rc-close:hover{background:var(--honey);border-color:var(--honey);color:var(--cocoa)}
 .rc-bar .rc-close:focus-visible{outline-color:#FFF1D6}
+
+/* 작업물 위 : 포장 리본 (천막 대신) */
+#work::before{content:"";position:absolute;left:0;right:0;top:-13px;height:26px;z-index:3;pointer-events:none;
+  background:repeating-linear-gradient(90deg,rgba(255,246,230,.75) 0 8px,transparent 8px 16px) 0 5px/100% 2px no-repeat,
+    repeating-linear-gradient(90deg,rgba(255,246,230,.75) 0 8px,transparent 8px 16px) 0 19px/100% 2px no-repeat,#B5593A;
+  box-shadow:0 3px 0 rgba(68,40,28,.18)}
+#work::after{content:"";position:absolute;left:50%;top:-38px;width:104px;height:66px;margin-left:-52px;z-index:4;pointer-events:none;
+  background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20120%2076%22%3E%3Cg%20stroke%3D%22%236A3320%22%20stroke-width%3D%223%22%20stroke-linejoin%3D%22round%22%20stroke-linecap%3D%22round%22%3E%3Cpath%20d%3D%22M60%2038%20C44%208%2010%204%208%2024%20C6%2044%2040%2046%2060%2038Z%22%20fill%3D%22%23C8643F%22/%3E%3Cpath%20d%3D%22M60%2038%20C76%208%20110%204%20112%2024%20C114%2044%2080%2046%2060%2038Z%22%20fill%3D%22%23C8643F%22/%3E%3Cpath%20d%3D%22M54%2046%20L36%2072%20L50%2068%20L58%2074%20L62%2052Z%22%20fill%3D%22%23B5593A%22/%3E%3Cpath%20d%3D%22M66%2046%20L84%2072%20L70%2068%20L62%2074%20L58%2052Z%22%20fill%3D%22%23B5593A%22/%3E%3Crect%20x%3D%2250%22%20y%3D%2226%22%20width%3D%2220%22%20height%3D%2224%22%20rx%3D%226%22%20fill%3D%22%23E27A52%22/%3E%3C/g%3E%3Cpath%20d%3D%22M22%2022%20C28%2016%2038%2018%2046%2026M98%2022%20C92%2016%2082%2018%2074%2026%22%20fill%3D%22none%22%20stroke%3D%22%23FFE3C4%22%20stroke-width%3D%223%22%20stroke-linecap%3D%22round%22%20opacity%3D%22.7%22/%3E%3C/svg%3E") center/contain no-repeat;filter:drop-shadow(0 3px 0 rgba(68,40,28,.2))}
+@media (max-width:700px){#work::before{top:-10px;height:20px;background-position:0 4px,0 14px}#work::after{top:-30px;width:80px;height:51px;margin-left:-40px}}
