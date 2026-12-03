@@ -247,7 +247,12 @@
     }).join('');
     var no = 1, nn = function () { return ('0' + (no++)).slice(-2); };
     dlg.innerHTML =
-      '<div class="rc"><button class="rc-close" type="button" aria-label="닫기"><svg class="ic" viewBox="0 0 24 24"><use href="#i-x"/></svg></button><div class="rc-in">' +
+      '<div class="rc"><div class="rc-bar">' +
+        '<div class="rc-pn"><button class="rc-pb" type="button" data-step="-1" aria-label="이전 프로젝트">' + '<svg class="ic" viewBox="0 0 24 24" style="transform:scaleX(-1)"><use href="#i-arrow"/></svg><span>이전</span></button>' +
+        '<span class="rc-cnt" aria-live="polite"><b>' + ('0' + n).slice(-2) + '</b> / ' + ('0' + N).slice(-2) + '</span>' +
+        '<button class="rc-pb" type="button" data-step="1" aria-label="다음 프로젝트"><span>다음</span><svg class="ic" viewBox="0 0 24 24"><use href="#i-arrow"/></svg></button></div>' +
+        (actionBtns ? '<div class="rc-acts">' + actionBtns + '</div>' : '') +
+        '<button class="rc-close" type="button" aria-label="닫기"><svg class="ic" viewBox="0 0 24 24"><use href="#i-x"/></svg></button></div><div class="rc-in">' +
       '<p class="no">CASE STUDY No.' + ('0' + n).slice(-2) + ' · ' + w.cat.toUpperCase() + ' · ' + esc(w.year) + '</p><h3>' + escJ(w.title) + '</h3><p class="sub">' + escJ(w.summary) + '</p>' +
       '<div class="thumb">' + thumbOf(w) + '</div>' +
       '<div class="facts">' + facts + '</div>' +
@@ -257,8 +262,7 @@
       (deliv ? sec(nn(), '결과물', 'DELIVERABLES', deliv) : '') +
       sec(nn(), '결과', 'RESULT', kpis + '<ul class="res">' + w.result.map(function (r) { return '<li><svg class="ic" viewBox="0 0 24 24"><use href="#i-check"/></svg>' + escJ(r) + '</li>'; }).join('') + '</ul>') +
       (w.learned ? '<p class="note"><b>배운 점</b>' + escJ(w.learned) + '</p>' : '') + rights +
-      '<div class="actions">' + actionBtns +
-      '<button class="btn ghost" type="button" data-step="-1" aria-label="이전 프로젝트">← 이전</button><button class="btn ghost" type="button" data-step="1" aria-label="다음 프로젝트">다음 →</button></div></div>' +
+      '</div>' +
       '<button class="rc-hint" type="button" aria-label="아래로 스크롤"><span>아래로 스크롤</span><svg class="ic" viewBox="0 0 24 24"><use href="#i-arrow"/></svg></button></div>';
     var rcIn = dlg.querySelector('.rc-in');
     rcIn.scrollTop = 0;
