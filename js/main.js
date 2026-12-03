@@ -106,7 +106,7 @@
       return '<article class="card skill-col rv" style="--d:' + gi + '"><h3><i>' + ic(g.icon) + '</i><span>' + esc(g.title) + '<small>' + esc(g.sub) + '</small></span></h3>' + rows + '</article>';
     }).join('');
     $('#skills').innerHTML = '<div class="wrap">' +
-      '<header class="sec-head rv"><span class="eyebrow">No.01 — Skills</span><h2>다루는 <em>재료들</em></h2></header>' +
+      '<header class="sec-head rv"><span class="eyebrow">No.02 — Skill</span><h2>다루는 <em>재료들</em></h2></header>' +
       '<div class="skill-grid">' + skills + '</div></div>';
   }
 
@@ -128,7 +128,7 @@
       return '<button class="tab" role="tab" type="button" data-cat="' + t[0] + '" aria-selected="' + (i === 0) + '">' + t[1] + ' <span class="n">' + cnt + '</span></button>';
     }).join('');
     $('#work').innerHTML = '<div class="wrap">' +
-      '<header class="sec-head rv"><span class="eyebrow">No.02 — Portfolio</span><h2>구워낸 <em>작업물</em></h2></header>' +
+      '<header class="sec-head rv"><span class="eyebrow">No.03 — Work</span><h2>구워낸 <em>작업물</em></h2></header>' +
       '<div class="tabs" role="tablist" aria-label="포트폴리오 카테고리">' + tabs + '</div>' +
       '<ul class="work-grid" id="work-grid"></ul></div>';
     applyFilter();
@@ -176,7 +176,7 @@
     if (title.indexOf('\n') < 0) title = title.replace(/,\s+/, ',\n');          // 쉼표 뒤에서 문단 나누기
     title = title.replace(/\n/g, '<br>').replace('프로젝트', '<em>프로젝트</em>').replace('토스트', '<em>토스트</em>');
     $('#contact').innerHTML = '<div class="wrap"><div class="contact-grid"><div>' +
-      '<header class="sec-head rv"><span class="eyebrow">No.03 — Contact us</span><h2>' + title + '</h2><p>' + esc(c.copy) + '</p></header>' +
+      '<header class="sec-head rv"><span class="eyebrow">No.04 — Contact me</span><h2>' + title + '</h2><p>' + esc(c.copy) + '</p></header>' +
       '<div class="contact-cards rv" style="--d:1">' + info + '</div></div>' + serveHTML() + '</div>' +
       '<div class="foot"><span><strong>' + esc(D.name) + '</strong> · ' + esc(D.role) + '</span><span>© ' + new Date().getFullYear() + ' ' + esc(D.name) + '. All rights reserved.</span></div></div>';
   }
