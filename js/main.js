@@ -156,7 +156,7 @@
       return '<svg class="fx pop" viewBox="' + t[1] + '" style="left:' + t[2] + '%;top:' + t[3] + '%;width:' + t[4] + '%;--r:' + t[5] + 'deg;--i:' + i + '"><use href="#' + t[0] + '"/></svg>';
     }).join('');
     return '<div class="serve rv" style="--d:2" aria-hidden="true"><div class="plate"></div>' +
-      '<svg class="s-cup" viewBox="0 0 140 110"><use href="#i-cup"/></svg>' +
+      '<svg class="s-bag" viewBox="0 0 140 160"><use href="#i-bag"/></svg>' +
       '<svg class="s-pud" viewBox="0 0 140 130"><use href="#i-pudding"/></svg>' +
       '<div class="toast-s"><img src="assets/toast-toasted.png" alt="" draggable="false">' +
       '<svg class="face" viewBox="0 0 1280 1167"><g transform="translate(0 -70) rotate(5 640 620)"><g fill="#3A2014"><ellipse cx="500" cy="618" rx="25" ry="35"/><ellipse cx="780" cy="618" rx="25" ry="35"/><circle cx="492" cy="604" r="9" fill="#fff"/><circle cx="772" cy="604" r="9" fill="#fff"/></g><ellipse cx="402" cy="700" rx="52" ry="30" fill="#E8836F" opacity=".55"/><ellipse cx="878" cy="700" rx="52" ry="30" fill="#E8836F" opacity=".55"/><path d="M588 688 Q640 742 692 688" fill="none" stroke="#3A2014" stroke-width="15" stroke-linecap="round"/></g></svg>' +
@@ -169,7 +169,7 @@
     if (c.blog && !/yourname/.test(c.blog)) rows.push(['BLOG', c.blog, 'i-blog', 'https://' + c.blog]);
     var info = rows.map(function (r) {
       var inner = '<i>' + ic(r[2]) + '</i><div><small>' + r[0] + '</small><strong>' + esc(r[1]) + '</strong></div>';
-      return r[3] === 'copy' ? '<button type="button" class="c-card" data-copy="' + esc(r[1]) + '" aria-label="이메일 주소 복사">' + inner + '<span class="cp">COPY</span></button>'
+      return r[3] === 'copy' ? '<button type="button" class="c-card" data-copy="' + esc(r[1]) + '" aria-label="이메일 주소 복사">' + inner + '<span class="cp">TAKE OUT</span></button>'
         : '<a class="c-card" href="' + esc(r[3]) + '" target="_blank" rel="noopener">' + inner + '</a>';
     }).join('');
     var title = esc(c.title);
@@ -307,7 +307,7 @@
       var cp = e.target.closest('[data-copy]');
       if (!cp) return;
       var v = cp.dataset.copy;
-      (navigator.clipboard ? navigator.clipboard.writeText(v) : Promise.reject()).then(function () { notice('이메일 주소를 복사했어요 ✓'); }, function () { window.location.href = 'mailto:' + v; });
+      (navigator.clipboard ? navigator.clipboard.writeText(v) : Promise.reject()).then(function () { notice('이메일 주소를 포장했어요 (복사 완료) ✓'); }, function () { window.location.href = 'mailto:' + v; });
     });
   }
 
